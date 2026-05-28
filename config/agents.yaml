@@ -1,0 +1,159 @@
+analytics:
+  enabled: true
+  fetch_intervals_hours:
+  - 1
+  - 24
+  - 168
+  store_history: true
+editing:
+  bitrate: 8M
+  color_lut: config/styles/default_lut.cube
+  delivery_format: h264
+  enabled: true
+  master_format: prores
+env:
+  colab_ngrock_token: ''
+  content_language: en
+  content_style: ai_video
+  gemini_api_key: ''
+  github_model: gpt-4o-mini
+  github_token: ''
+  instagram_access_token: ''
+  niche: E2E Test
+  pixabay_api_key: ''
+  platform_instagram: false
+  platform_tiktok: false
+  platform_youtube: true
+  target_audience: Testers
+  target_countries:
+  - US
+  - GB
+  - CA
+  - AU
+  tiktok_access_token: ''
+  videos_per_day: 1
+  voice_gender: male
+  voice_style: natural
+  youtube_api_key: ''
+image_generation:
+  cfg_scale: 7.0
+  enabled: true
+  engine: comfyui
+  model: flux.1-schnell
+  resolution:
+  - 1080
+  - 1920
+  steps: 20
+music_generation:
+  duck_db: -12
+  duration_seconds: 30
+  enabled: true
+  engine: musicgen
+  model: facebook/musicgen-small
+optimization:
+  auto_apply: true
+  enabled: true
+  min_data_points: 7
+  significance_level: 0.05
+prompt_agent:
+  enabled: true
+  model_routing:
+    analytical: gemini-2.0-flash-lite
+    creative: gemini-2.0-flash
+    formatting: gemini-2.0-flash-lite
+  prompt_registry_path: config/prompts/
+  temperature:
+    analytical: 0.2
+    creative: 0.7
+    formatting: 0.0
+publishing:
+  enabled: true
+  platforms:
+    instagram:
+      enable: true
+      privacy: public
+    tiktok:
+      enable: true
+      privacy: public
+    youtube:
+      category: '22'
+      enable: true
+      privacy: public
+  retry_attempts: 3
+  retry_delay_minutes: 15
+  schedule_time: 06:00
+  timezone: UTC
+research_agent:
+  cache_ttl_hours: 4
+  data_sources:
+  - google_trends
+  - youtube_trending
+  - reddit
+  - news_api
+  enabled: true
+  max_topics: 10
+  relevance_threshold: 7.0
+scene_planning_agent:
+  default_transition: cut
+  enabled: true
+  generate_prompts: true
+  max_scenes: 8
+  min_scenes: 3
+script_agent:
+  enabled: true
+  hook_variations: 3
+  max_retries: 3
+  model: gemini-2.0-flash
+  readability_minimum: 70
+  temperature: 0.7
+  uniqueness_threshold: 0.3
+subtitle_generation:
+  enabled: true
+  engine: whisper
+  highlight_color: '#FFD700'
+  model: large-v3
+  output_formats:
+  - srt
+  - vtt
+  - burned-in
+  word_timings: true
+talking_avatar:
+  enabled: true
+  fallback:
+    engine: sadtalker
+  fps: 24
+  liveportrait:
+    relative_motion: true
+    scale: 2.3
+    vx_ratio: 0.0
+    vy_ratio: -0.1
+  primary:
+    head_motion: liveportrait
+    lip_sync: wav2lip_gan
+  resolution:
+  - 1080
+  - 1920
+  wav2lip:
+    checkpoint: wav2lip_gan.pth
+    nosmooth: false
+    pads:
+    - 0
+    - -10
+    - 0
+    - 0
+    resize_factor: 2
+video_generation:
+  duration_per_scene_seconds: 5
+  enabled: true
+  engine: comfyui
+  fps: 24
+  model: wan2.1
+  resolution:
+  - 1080
+  - 1920
+voice_generation:
+  enabled: true
+  engine: kokoro
+  model: kokoro-v0.19
+  normalize_loudness: -14.0
+  sample_rate: 44100

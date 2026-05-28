@@ -1,0 +1,23 @@
+[package]
+name = "ai-video-factory"
+version = "1.0.0"
+edition = "2021"
+description = "AI Video Factory - Automated Short-Form Video Publishing Pipeline"
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-shell = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[lib]
+name = "ai_video_factory_lib"
+crate-type = ["lib", "cdylib", "staticlib"]
+
+[[bin]]
+name = "ai-video-factory"
+path = "src/main.rs"

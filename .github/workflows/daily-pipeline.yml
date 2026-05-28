@@ -1,0 +1,80 @@
+name: Daily Video Pipeline
+
+on:
+  schedule:
+    - cron: '0 8 * * *'
+  workflow_dispatch:
+    inputs:
+      force_run:
+        description: 'Force run (ignores daily limit)'
+        required: false
+        default: false
+        type: boolean
+
+env:
+  PYTHON_VERSION: '3.12'
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  GITHUB_MODEL: gpt-4o-mini
+  NICHE: 'Health & Fitness'
+  TARGET_AUDIENCE: 'Busy Professionals'
+  CONTENT_STYLE: 'ai_video'
+  VOICE_GENDER: 'male'
+  PLATFORM_YOUTUBE: 'true'
+  PLATFORM_TIKTOK: 'false'
+  PLATFORM_INSTAGRAM: 'false'
+  YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+  YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+  YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+  TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
+  INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+  INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+  PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+  COLAB_NGROCK_TOKEN: ${{ secrets.COLAB_NGROCK_TOKEN }}
+
+jobs:
+  run-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests PyYAML
+
+      - name: Trigger Colab and wait for completion
+        id: pipeline
+        run: |
+          python -m colab.trigger trigger 2>&1 | tee pipeline_output.txt
+          STATUS=$(grep -oP '"status":\s*"\K[^"]+' pipeline_output.txt | tail -1)
+          echo "status=$STATUS" >> $GITHUB_OUTPUT
+          echo "Pipeline status: $STATUS"
+
+      - name: Log pipeline result
+        if: always()
+        run: |
+          python scripts/log_pipeline_result.py \
+            --status "${{ steps.pipeline.outputs.status || 'unknown' }}" \
+            --date "$(date +%Y-%m-%d)"
+
+      - name: Send notification on failure
+        if: failure()
+        uses: act10ns/slack@v2
+        with:
+          status: ${{ job.status }}
+          channel: '#pipeline-alerts'
+        continue-on-error: true
+
+      - name: Upload pipeline logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pipeline-logs-${{ github.run_id }}
+          path: data/pipeline_logs/
+          retention-days: 7

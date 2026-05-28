@@ -1,0 +1,91 @@
+# ============================================================
+# AI Video Factory — agents.yaml (copy to config/agents.yaml)
+# ============================================================
+# Copy this file and fill in your values:
+#   cp config/agents.yaml.example config/agents.yaml
+# ============================================================
+
+# ── Pipeline Agents ──
+research_agent:
+  enabled: true
+  max_topics: 5
+  relevance_threshold: 0.5
+
+script_agent:
+  enabled: true
+  temperature: 0.7
+  hook_variations: 3
+
+scene_planning_agent:
+  enabled: true
+  min_scenes: 3
+  max_scenes: 8
+
+prompt_agent:
+  enabled: true
+
+video_generation:
+  enabled: true
+  engine: comfyui        # comfyui | fallback
+
+voice_generation:
+  enabled: true
+  engine: kokoro          # kokoro | edge-tts
+
+music_generation:
+  enabled: true
+  engine: musicgen        # musicgen | pixabay
+
+subtitle_generation:
+  enabled: true
+  engine: whisper
+
+publishing:
+  enabled: true
+  platforms:
+    youtube:
+      enable: true
+    tiktok:
+      enable: false
+    instagram:
+      enable: false
+
+analytics:
+  enabled: true
+
+optimization:
+  enabled: true
+
+notification:
+  enabled: true
+
+# ── Content Settings ──
+env:
+  niche: "your_niche_here"              # e.g. "AI News", "Health & Fitness"
+  target_audience: "your_audience"       # e.g. "Tech enthusiasts 25-45"
+  content_style: ai_video                # ai_video | talking_avatar | storytelling | educational
+  content_language: en                   # en only (Kokoro limitation)
+  target_countries: ["US", "GB", "CA", "AU"]
+  voice_gender: male                     # male | female
+  voice_style: natural                   # natural | energetic | calm
+  videos_per_day: 1
+  music_style: calm                      # calm | upbeat | cinematic | lo-fi | energetic
+
+  # ── API Keys (set via env vars or here) ──
+  # Gemini (required — primary LLM)
+  gemini_api_key: ""
+
+  # YouTube OAuth (required for YouTube publishing)
+  youtube_client_id: ""
+  youtube_client_secret: ""
+  youtube_refresh_token: ""
+
+  # TikTok (required for TikTok publishing)
+  tiktok_access_token: ""
+
+  # Instagram (required for Instagram publishing)
+  instagram_access_token: ""
+  instagram_user_id: ""
+
+  # Pixabay (optional — MusicGen fallback)
+  pixabay_api_key: ""

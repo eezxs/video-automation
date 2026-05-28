@@ -1,0 +1,49 @@
+# Environment
+.env
+.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+.pytest_cache/
+.ruff_cache/
+
+# Data
+data/audio/
+data/final/
+data/images/
+data/script/
+data/subtitles/
+data/videos/
+data/logs/
+*.wav
+*.mp3
+*.mp4
+*.png
+*.jpg
+*.jpeg
+
+# Costs
+.costs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Colab
+colab/__pycache__/
+
+# Desktop
+desktop/node_modules/
+desktop/dist/
+desktop/.vite/
